@@ -3,10 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acuity Scheduling (Task)</title>
+  <title>Task1 (Acuity Scheduling) </title>
+<link rel="icon" type="image/png" href="assets/images/logo.svg" sizes="32x32">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="site-header__brand">
+      <img src="assets/images/logo.svg" width="168" height="22" alt="Acuity Scheduling">
+    </div>
+
+    <button class="site-header__toggle" type="button" aria-label="Menu"
+      aria-controls="primary-navigation" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </button>
+
+    <nav class="site-nav" id="primary-navigation" aria-label="Primary" tabindex="-1">
+      <ul class="site-nav__list" role="list">
+        <li><span class="site-nav__label">Pricing</span></li>
+        <li><span class="site-nav__label">Help</span></li>
+        <li><span class="site-nav__label">Log in</span></li>
+        <li><span class="button button--header">Try scheduling</span></li>
+      </ul>
+    </nav>
+  </header>
+
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

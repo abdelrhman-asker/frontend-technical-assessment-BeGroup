@@ -32,7 +32,7 @@
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-size-body: 16px;
-  --line-height-body: 25.600000381469727px;
+  --line-height-body: 25.60px;
   --line-height-heading: 48px;
 
   --header-inset: 20px;
@@ -119,10 +119,10 @@ body {
   justify-content: center;
   max-width: 100%;
   padding-block: 12px;
-  padding-inline: 24px 23.55999755859375px;
+  padding-inline: 24px 23.56px;
   border: 0;
   font-family: var(--font-family);
-  font-size: 13.78125px;
+  font-size: 13.78px;
   font-weight: var(--font-weight-regular);
   letter-spacing: 0;
   text-decoration: none;
@@ -133,7 +133,7 @@ body {
   min-height: 43px;
   background-color: var(--color-secondary);
   color: var(--color-white);
-  line-height: 18.760000228881836px;
+  line-height: 18.76px;
 }
 
 .button--hero {
@@ -141,6 +141,103 @@ body {
   background-color: var(--color-white);
   color: var(--color-heading);
   line-height: normal;
+}
+
+/* Header and Navigation */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  margin: var(--header-inset) var(--header-inset) 0;
+  padding: 19px 20px 19px 40px;
+  border-radius: 22px;
+  background-color: var(--color-white);
+}
+
+.site-header__brand {
+  flex: none;
+  padding-bottom: 4px;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18.76px;
+  letter-spacing: 0;
+}
+
+.site-nav__label {
+  display: block;
+  color: var(--color-black);
+}
+
+.site-nav .button--header {
+  width: 143.56px;
+  white-space: nowrap;
+  border-radius: 12px;
+  cursor: inherit;
+}
+
+.site-header__toggle:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  cursor: pointer;
+}
+
+/* These desktop slots include each label's trailing space in Figma. */
+@media (min-width: 721px) {
+  .site-nav__list > :nth-child(1) {
+    min-width: 85.66px;
+  }
+
+  .site-nav__list > :nth-child(2) {
+    min-width: 71.1px;
+  }
+
+  .site-nav__list > :nth-child(3) {
+    min-width: 80.27px;
+  }
+}
+
+/* Keep this breakpoint in sync with the navigation script. */
+@media (max-width: 720px) {
+  .site-header {
+    flex-wrap: wrap;
+    min-height: 64px;
+    margin: 12px 16px 0;
+    padding: 10px 16px;
+  }
+
+  .site-header__brand {
+    padding-bottom: 0;
+  }
+
+  .site-nav {
+    flex: 0 0 100%;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding-top: 8px;
+  }
+
+  .site-nav__label {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* Accessibility */
