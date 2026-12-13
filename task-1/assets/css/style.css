@@ -1,1 +1,151 @@
+/*  Font Declarations */
 
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+/*  Design Tokens and Variables */
+:root {
+  --color-primary: #5F93C0;
+  --color-secondary: #283849;
+  --color-white: #FFFFFF;
+  --color-heading: #0E0E0E;
+  --color-text: #1E1E1E;
+  --color-muted: #5A5A5A;
+  --color-caption: #222222;
+  --color-text-secondary: #6F6F6F;
+  --color-black: #000000;
+
+  --font-family: "Inter", system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-size-body: 16px;
+  --line-height-body: 25.600000381469727px;
+  --line-height-heading: 48px;
+
+  --header-inset: 20px;
+  --header-height: 80px;
+  --container-hero-width: 572px;
+  --container-features-width: 1164px;
+  --container-appointment-width: 1281px;
+  --carousel-gap: 20px;
+}
+
+/* CSS Reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+:where(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
+}
+
+:where(img, video, canvas) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(svg, iframe) {
+  max-width: 100%;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(ul[role="list"], ol[role="list"]) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Global Base Styles */
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+
+/* Typography Foundations */
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+}
+
+/* Layout Foundations */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max, var(--container-features-width));
+  margin-inline: auto;
+}
+
+.container--hero {
+  --container-max: var(--container-hero-width);
+}
+
+.container--appointment {
+  --container-max: var(--container-appointment-width);
+}
+
+/* Shared Components */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding-block: 12px;
+  padding-inline: 24px 23.55999755859375px;
+  border: 0;
+  font-family: var(--font-family);
+  font-size: 13.78125px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--header {
+  min-height: 43px;
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  line-height: 18.760000228881836px;
+}
+
+.button--hero {
+  min-height: 41px;
+  background-color: var(--color-white);
+  color: var(--color-heading);
+  line-height: normal;
+}
+
+/* Accessibility */
+
+:where(a[href], button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
