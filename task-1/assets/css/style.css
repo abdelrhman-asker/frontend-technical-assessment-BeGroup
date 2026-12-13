@@ -240,6 +240,148 @@ body {
   }
 }
 
+/* Hero Section */
+
+.page-shell {
+  display: grid;
+  align-content: start;
+  background-color: var(--color-primary);
+}
+
+.page-content {
+  min-width: 0;
+}
+
+.hero {
+  --hero-radius: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.hero__content {
+  width: calc(100% - 40px);
+  padding-block: 164px 64px;
+}
+
+.hero__heading {
+  font-size: 37.19px;
+  line-height: var(--line-height-heading);
+}
+
+.hero__caption {
+  max-width: 520px;
+  margin-inline: auto;
+  padding-block: 15px 32px;
+  font-size: 15.88px;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+
+.hero__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero__cta {
+  width: 143.56px;
+  white-space: nowrap;
+  border-radius: var(--hero-radius);
+  cursor: inherit;
+}
+
+.hero__note {
+  font-size: 12px;
+  line-height: 19.2px;
+}
+
+.hero__film {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 136.94px;
+  min-height: 22px;
+  margin-inline: 20px;
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18.4px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* The desktop header sits over the hero. On mobile it remains in flow. */
+@media (min-width: 721px) {
+  .page-shell > .site-header,
+  .page-content {
+    grid-area: 1 / 1;
+  }
+
+  .page-shell > .site-header {
+    align-self: start;
+    z-index: 1;
+  }
+
+  .hero {
+    min-height: 810px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-bottom: 32px;
+  }
+
+  .hero__content {
+    padding-block: 48px 40px;
+  }
+
+  .hero__heading {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .hero__desktop-break {
+    display: none;
+  }
+}
+
+/* Hero Carousel */
+
+.hero-carousel {
+  --hero-slide-width: 400px;
+  padding-bottom: 24px;
+  overflow: hidden;
+}
+
+.hero-carousel .swiper-slide {
+  width: min(var(--hero-slide-width), calc(100% - 40px));
+  height: auto;
+}
+
+.hero-carousel__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 224;
+  object-fit: cover;
+  border-radius: var(--hero-radius);
+}
+
+.hero-carousel:not(.swiper-initialized) {
+  overflow-x: auto;
+}
+
+.hero-carousel:not(.swiper-initialized) .swiper-wrapper {
+  gap: var(--carousel-gap);
+}
+
+.hero-carousel:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: -2px;
+}
+
 /* Accessibility */
 
 :where(a[href], button, input, select, textarea, summary):focus-visible {

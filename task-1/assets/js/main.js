@@ -41,3 +41,43 @@ if (menuToggle && primaryNavigation) {
   mobileLayout.addEventListener("change", syncNavigation);
   syncNavigation();
 }
+
+function initHeroCarousel(element) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const gap = Number.parseFloat(getComputedStyle(element).getPropertyValue("--carousel-gap"));
+  const carousel = new Swiper(element, {
+    slidesPerView: "auto",
+    spaceBetween: gap,
+    initialSlide: 1,
+    slidesOffsetBefore: gap,
+    slidesOffsetAfter: gap,
+    speed: reducedMotion.matches ? 0 : 300,
+    grabCursor: true,
+    breakpoints: {
+      721: { slidesOffsetBefore: 30.52 },
+    },
+  });
+
+  reducedMotion.addEventListener("change", (event) => {
+    carousel.params.speed = event.matches ? 0 : 300;
+  });
+
+  element.addEventListener("keydown", (event) => {
+    if (event.target !== element) {
+      return;
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      carousel.slideNext();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      carousel.slidePrev();
+    }
+  });
+}
+
+const heroCarousel = document.querySelector(".hero-carousel");
+if (heroCarousel && typeof Swiper === "function") {
+  initHeroCarousel(heroCarousel);
+}

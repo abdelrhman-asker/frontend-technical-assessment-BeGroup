@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Task1 (Acuity Scheduling) </title>
 <link rel="icon" type="image/png" href="assets/images/logo.svg" sizes="32x32">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="page-shell">
   <header class="site-header">
     <div class="site-header__brand">
       <img src="assets/images/logo.svg" width="168" height="22" alt="Acuity Scheduling">
@@ -30,6 +31,57 @@
     </nav>
   </header>
 
+  <main class="page-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container container--hero hero__content">
+        <h1 class="hero__heading" id="hero-heading">
+          Flexible scheduling software to<br class="hero__desktop-break">
+          help you succeed
+        </h1>
+        <p class="hero__caption">
+          With seamless client scheduling, secure payments, and workflow
+          automation, all you have to do is show up on time.
+        </p>
+        <div class="hero__action">
+          <span class="button button--hero hero__cta">Try scheduling</span>
+          <p class="hero__note">No credit card needed</p>
+        </div>
+      </div>
+
+      <div class="swiper hero-carousel" role="region" aria-roledescription="carousel"
+        aria-label="Scheduling examples" aria-keyshortcuts="ArrowLeft ArrowRight" tabindex="0">
+        <ul class="swiper-wrapper" role="list">
+          <li class="swiper-slide">
+            <img class="hero-carousel__image" src="assets/images/hero-blowout.svg"
+              width="400" height="225" alt="Blowout service" draggable="false">
+          </li>
+          <li class="swiper-slide">
+            <img class="hero-carousel__image" src="assets/images/hero-hair.svg"
+              width="400" height="225" alt="Hair styling service" draggable="false">
+          </li>
+          <li class="swiper-slide">
+            <img class="hero-carousel__image" src="assets/images/hero-reiki.svg"
+              width="400" height="225" alt="Reiki session" draggable="false">
+          </li>
+          <li class="swiper-slide">
+            <img class="hero-carousel__image" src="assets/images/hero-lens.svg"
+              width="400" height="225" alt="Photography service" draggable="false">
+          </li>
+          <li class="swiper-slide">
+            <img class="hero-carousel__image" src="assets/images/hero-car.svg"
+              width="400" height="225" alt="Automotive service" draggable="false">
+          </li>
+        </ul>
+      </div>
+
+      <p class="hero__film">
+        <img src="assets/images/hero-play.svg" width="22" height="22" alt="">
+        <span>Watch the film</span>
+      </p>
+    </section>
+  </main>
+
+  <script src="assets/vendor/swiper/swiper.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
