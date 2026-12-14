@@ -5,6 +5,7 @@ import type {
   ProductReview,
   ProductsResponse,
 } from "@/types/product";
+// importing ApiGet and ApiError from the client module to make API requests and handle errors 
 import { apiGet, ApiError } from "./client";
 
 function isRecord(value: unknown): value is Record<string, unknown> {

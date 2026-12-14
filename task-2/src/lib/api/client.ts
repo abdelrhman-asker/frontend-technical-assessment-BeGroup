@@ -1,5 +1,5 @@
 import "server-only";
-
+//  a guard used to ensure a module can only be imported and executed on the server
 export type ApiErrorCode =
   | "CONFIGURATION_ERROR"
   | "HTTP_ERROR"
