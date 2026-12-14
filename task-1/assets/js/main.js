@@ -81,3 +81,70 @@ const heroCarousel = document.querySelector(".hero-carousel");
 if (heroCarousel && typeof Swiper === "function") {
   initHeroCarousel(heroCarousel);
 }
+
+function initAppointmentCarousel(element) {
+  const section = element.closest(".appointment");
+  const previous = section.querySelector(".appointment__arrow--prev");
+  const next = section.querySelector(".appointment__arrow--next");
+  const current = section.querySelector(".appointment__current");
+  const total = section.querySelector(".appointment__total");
+  const firstSlide = element.querySelector(".swiper-slide");
+  const gap = Number.parseFloat(getComputedStyle(element).getPropertyValue("--carousel-gap"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const formatCount = (count) => String(count).padStart(2, "0");
+
+  const carousel = new Swiper(element, {
+    slidesPerView: "auto",
+    spaceBetween: gap,
+    // Let each card, including the last one, reach the leading edge.
+    slidesOffsetAfter: () => Math.max(0, element.clientWidth - firstSlide.offsetWidth),
+    speed: reducedMotion.matches ? 0 : 300,
+    grabCursor: true,
+  });
+
+  const updateControls = () => {
+    const index = formatCount(carousel.activeIndex + 1);
+    if (current.textContent !== index) {
+      current.textContent = index;
+    }
+
+    const focused = document.activeElement;
+    previous.disabled = carousel.isBeginning;
+    next.disabled = carousel.isEnd;
+    if (focused === previous && previous.disabled) {
+      next.focus();
+    } else if (focused === next && next.disabled) {
+      previous.focus();
+    }
+  };
+
+  total.textContent = formatCount(carousel.slides.length);
+  carousel.on("slideChange resize", updateControls);
+  updateControls();
+
+  previous.addEventListener("click", () => carousel.slidePrev());
+  next.addEventListener("click", () => carousel.slideNext());
+
+  element.addEventListener("keydown", (event) => {
+    if (event.target !== element) {
+      return;
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      carousel.slideNext();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      carousel.slidePrev();
+    }
+  });
+
+  reducedMotion.addEventListener("change", (event) => {
+    carousel.params.speed = event.matches ? 0 : 300;
+  });
+}
+
+const appointmentCarousel = document.querySelector(".appointment-carousel");
+if (appointmentCarousel && typeof Swiper === "function") {
+  initAppointmentCarousel(appointmentCarousel);
+}

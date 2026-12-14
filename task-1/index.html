@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acuity Scheduling is the easiest way to manage your online appointments and build a successful practice.">
   <title>Task1 (Acuity Scheduling) </title>
+
 <link rel="icon" type="image/png" href="assets/images/logo.svg" sizes="32x32">
   <link rel="stylesheet" href="assets/vendor/swiper/swiper.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -147,6 +149,78 @@
             </p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="appointment" aria-labelledby="appointment-heading">
+      <div class="appointment__outer">
+        <div class="container container--appointment">
+          <div class="appointment__intro">
+            <h2 class="appointment__heading" id="appointment-heading">
+              <span>Appointment booking</span>
+              <span>software that adapts</span>
+              <span>for you</span>
+            </h2>
+            <p class="appointment__description">
+              Free up time in your day with dynamic scheduling tools tailored to your needs
+            </p>
+          </div>
+
+          <div class="appointment__controls">
+            <p class="appointment__counter" aria-live="polite" aria-atomic="true">
+              <span class="appointment__current">01</span> / <span class="appointment__total">04</span>
+            </p>
+            <div class="appointment__arrows">
+              <button class="appointment__arrow appointment__arrow--prev" type="button"
+                aria-label="Previous booking example" aria-controls="appointment-carousel" disabled>
+                <svg width="15" height="12" viewBox="0 0 15 12" aria-hidden="true" focusable="false">
+                  <path d="M14 6H1m0 0 5 5M1 6l5-5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+              <button class="appointment__arrow appointment__arrow--next" type="button"
+                aria-label="Next booking example" aria-controls="appointment-carousel" disabled>
+                <svg width="15" height="12" viewBox="0 0 15 12" aria-hidden="true" focusable="false">
+                  <path d="M1 6h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="swiper appointment-carousel" id="appointment-carousel" role="region"
+            aria-roledescription="carousel" aria-label="Appointment booking examples"
+            aria-keyshortcuts="ArrowLeft ArrowRight" tabindex="0">
+            <ul class="swiper-wrapper" role="list">
+              <li class="swiper-slide">
+                <figure class="appointment-carousel__card">
+                  <img src="assets/images/education-tutoring.svg" width="350" height="240"
+                    alt="Example of an education and tutoring booking page" loading="lazy" draggable="false">
+                  <figcaption>Education and Tutoring</figcaption>
+                </figure>
+              </li>
+              <li class="swiper-slide">
+                <figure class="appointment-carousel__card">
+                  <img src="assets/images/financial-public-legal.svg" width="350" height="240"
+                    alt="Example of a financial, public and legal services booking page" loading="lazy" draggable="false">
+                  <figcaption>Financial, Public and Legal Services</figcaption>
+                </figure>
+              </li>
+              <li class="swiper-slide">
+                <figure class="appointment-carousel__card">
+                  <img src="assets/images/pet-care-grooming.svg" width="350" height="240"
+                    alt="Example of a pet care and grooming booking page" loading="lazy" draggable="false">
+                  <figcaption>Pet Care and Grooming</figcaption>
+                </figure>
+              </li>
+              <li class="swiper-slide">
+                <figure class="appointment-carousel__card">
+                  <img src="assets/images/automotive-maintenance.svg" width="350" height="240"
+                    alt="Example of an automotive and maintenance booking page" loading="lazy" draggable="false">
+                  <figcaption>Automotive and Maintenance</figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>

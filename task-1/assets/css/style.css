@@ -503,6 +503,187 @@ body {
   }
 }
 
+/* Appointment Booking */
+
+.appointment {
+  padding: 80px 14.5px;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  letter-spacing: 0;
+}
+
+.appointment__outer {
+  max-width: 1411px;
+  margin-inline: auto;
+  padding-inline: 65px;
+}
+
+.appointment__intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  padding: 0 60px 40px;
+}
+
+.appointment__heading {
+  /* The three line boxes extend 14px into the intro's bottom padding in Figma. */
+  margin-bottom: -14px;
+  line-height: var(--line-height-heading);
+}
+
+.appointment__heading > span {
+  display: block;
+  font-size: 38.28px;
+}
+
+.appointment__heading > :nth-child(2) {
+  font-size: 37.03px;
+}
+
+.appointment__heading > :nth-child(3) {
+  font-size: 37.81px;
+}
+
+.appointment__description {
+  max-width: 489px;
+  font-size: 15.75px;
+  font-weight: var(--font-weight-regular);
+  line-height: 19.2px;
+}
+
+.appointment__controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 29.12px;
+  padding-top: 22px;
+}
+
+.appointment__counter {
+  color: var(--color-muted);
+  font-size: 17.72px;
+  font-weight: var(--font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+
+.appointment__current {
+  color: var(--color-heading);
+}
+
+.appointment__arrows {
+  display: flex;
+  margin-block: -13px;
+}
+
+.appointment__arrow {
+  display: grid;
+  place-items: center;
+  width: 35.41px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-black);
+  cursor: pointer;
+}
+
+.appointment__arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Appointment Carousel */
+
+.appointment-carousel {
+  min-height: 295.19px;
+  margin-top: 29px;
+  overflow: hidden;
+}
+
+.appointment-carousel .swiper-slide {
+  width: min(350px, calc(100% - 40px));
+  height: auto;
+}
+
+.appointment-carousel__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  color: var(--color-caption);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: 19.2px;
+}
+
+.appointment-carousel .swiper-slide:nth-child(-n + 2) figcaption {
+  font-size: 15.88px;
+}
+
+.appointment-carousel__card img {
+  width: 100%;
+}
+
+.appointment-carousel:not(.swiper-initialized) {
+  overflow-x: auto;
+}
+
+.appointment-carousel:not(.swiper-initialized) .swiper-wrapper {
+  gap: var(--carousel-gap);
+}
+
+.appointment-carousel:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: -2px;
+}
+
+@media (max-width: 899px) {
+  .appointment {
+    padding: 56px 20px;
+  }
+
+  .appointment__outer {
+    padding-inline: 0;
+  }
+
+  .appointment__intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 0 0 24px;
+  }
+
+  .appointment__heading {
+    margin-bottom: 0;
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .appointment__heading > span:nth-child(n) {
+    display: inline;
+    font-size: inherit;
+  }
+
+  .appointment__controls {
+    padding-top: 12px;
+  }
+
+  .appointment__arrow {
+    width: 44px;
+  }
+
+  .appointment-carousel {
+    min-height: 0;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .appointment {
+    padding-block: 48px;
+  }
+}
+
 /* Accessibility */
 
 :where(a[href], button, input, select, textarea, summary):focus-visible {
