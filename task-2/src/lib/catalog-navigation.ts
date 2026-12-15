@@ -123,10 +123,16 @@ export function useCatalogNavigation() {
     navigate("/", false, false);
   }
 
+  function navigateToProduct(id: number) {
+    discard();
+    startTransition(() => router.push(`/products/${id}`));
+  }
+
   return {
     params: new URLSearchParams(optimistic ?? committed),
     update,
     reset,
     pending,
+    navigateToProduct,
   };
 }

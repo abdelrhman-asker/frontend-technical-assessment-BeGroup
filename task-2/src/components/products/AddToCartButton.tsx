@@ -5,9 +5,10 @@ import type { Product } from "@/types/product";
 
 export interface AddToCartButtonProps {
   product: Pick<Product, "id" | "title" | "stock">;
+  quantity?: number;
 }
 
-export function AddToCartButton({ product }: AddToCartButtonProps) {
+export function AddToCartButton({ product, quantity = 1 }: AddToCartButtonProps) {
   const isOutOfStock = product.stock === 0;
 
   return (
@@ -16,6 +17,7 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
       disabled
       className="gap-1 px-2 text-secondary sm:gap-2 sm:px-6 sm:text-action"
       data-product-id={product.id}
+      data-quantity={quantity}
       aria-label={
         isOutOfStock
           ? `${product.title} is out of stock`

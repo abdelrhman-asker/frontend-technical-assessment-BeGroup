@@ -6,12 +6,14 @@ import { useTransition } from "react";
 import { Button } from "@/components/ui/Button";
 
 interface ProductLoadErrorProps {
+  heading?: string;
   rateLimited?: boolean;
   retryAfterSeconds?: number;
   retry?: () => void;
 }
 
 export function ProductLoadError({
+  heading = "Products are temporarily unavailable",
   rateLimited = false,
   retryAfterSeconds,
   retry,
@@ -30,7 +32,7 @@ export function ProductLoadError({
     <section aria-labelledby="product-error-heading" className="container-page py-16 text-center">
       <div role="alert">
         <h1 id="product-error-heading" className="font-display text-section-heading">
-          Products are temporarily unavailable
+          {heading}
         </h1>
         <p className="mx-auto mt-4 max-w-lg text-muted-foreground">
           {rateLimited

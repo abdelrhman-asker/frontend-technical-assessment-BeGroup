@@ -12,7 +12,7 @@ import { formatUsd } from "@/lib/utils/price";
 type SearchBarProps = Readonly<{ compact?: boolean }>;
 
 function SearchForm({ compact = false }: SearchBarProps) {
-  const { params, update, pending } = useCatalogNavigation();
+  const { params, update, pending, navigateToProduct } = useCatalogNavigation();
   const query = params.get("q") ?? "";
   const products = useProductSearchIndex();
   const [debounced, setDebounced] = useState("");
@@ -59,7 +59,16 @@ function SearchForm({ compact = false }: SearchBarProps) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    select(highlighted >= 0 ? suggestions[highlighted].title : query);
+    if (highlighted >= 0) selectProduct(suggestions[highlighted].id);
+    else select(query);
+  }
+
+  function selectProduct(id: number) {
+    navigateToProduct(id);
+    setFocused(false);
+    setActive(-1);
+    const details = root.current?.closest("details");
+    if (details) details.open = false;
   }
 
   function keyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -139,7 +148,7 @@ function SearchForm({ compact = false }: SearchBarProps) {
                 role="option"
                 aria-selected={highlighted === index}
                 onPointerDown={(event) => event.preventDefault()}
-                onClick={() => select(product.title)}
+                onClick={() => selectProduct(product.id)}
                 className={`flex min-h-16 cursor-pointer items-center gap-3 px-3 py-2 hover:bg-surface ${highlighted === index ? "bg-surface" : ""}`}
               >
                 {product.thumbnail ? <Image src={product.thumbnail} alt="" width={44} height={44} className="size-11 shrink-0 object-contain" /> : null}
