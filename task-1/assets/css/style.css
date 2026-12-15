@@ -50,7 +50,9 @@
 *::after {
   box-sizing: border-box;
 }
-
+a {
+  text-decoration: none;
+}
 body,
 :where(h1, h2, h3, h4, h5, h6, p) {
   margin: 0;
@@ -173,13 +175,16 @@ body {
 .site-nav__label {
   display: block;
   color: var(--color-black);
+  cursor: pointer;
+  width: fit-content;
 }
 
 .site-nav .button--header {
   width: 143.56px;
   white-space: nowrap;
   border-radius: 12px;
-  cursor: inherit;
+  cursor: pointer;
+
 }
 
 .site-header__toggle:not([hidden]) {
@@ -290,7 +295,6 @@ body {
   width: 143.56px;
   white-space: nowrap;
   border-radius: var(--hero-radius);
-  cursor: inherit;
 }
 
 .hero__note {
