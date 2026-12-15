@@ -28,6 +28,15 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: "min-h-13 px-8 text-action",
 };
 
+export function buttonStyles({
+  variant = "primary",
+  size = "md",
+  fullWidth = false,
+  className = "",
+}: Pick<ButtonProps, "variant" | "size" | "fullWidth" | "className"> = {}) {
+  return `inline-flex items-center justify-center gap-2 rounded-control font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] enabled:active:scale-[0.98] disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${fullWidth ? "w-full" : ""} ${className}`;
+}
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     children,
@@ -69,7 +78,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      className={`inline-flex items-center justify-center gap-2 rounded-control font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] enabled:active:scale-[0.98] disabled:pointer-events-none ${variantClasses[variant]} ${sizeClasses[size]} ${fullWidth ? "w-full" : ""} ${className}`}
+      className={buttonStyles({ variant, size, fullWidth, className })}
     >
       {content}
     </button>

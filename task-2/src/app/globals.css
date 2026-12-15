@@ -29,8 +29,8 @@
 
   --container-content: 77.5rem;
 
-  --text-hero: clamp(2.5rem, 5vw, 3.75rem);
-  --text-hero--line-height: 0.95;
+  --text-hero: clamp(2.25rem, 5vw, 4rem);
+  --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.03em;
   --text-page-heading: clamp(2rem, 3.5vw, 2.5rem);
   --text-page-heading--line-height: 1;

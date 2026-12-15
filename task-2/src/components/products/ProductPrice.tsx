@@ -20,12 +20,12 @@ export function ProductPrice({
 
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
-      <span className="max-w-full break-words text-component-heading text-foreground">
+      <span className="max-w-full break-words text-product-title text-foreground sm:text-component-heading">
         {formatUsd(effectivePrice)}
       </span>
       {hasDiscount ? (
         <>
-          <span className="max-w-full break-words text-product-title text-muted-foreground line-through decoration-2">
+          <span className="max-w-full break-words text-body text-muted-foreground line-through decoration-2 sm:text-product-title">
             {formatUsd(price)}
           </span>
           <DiscountBadge discountPercentage={discountPercentage} />

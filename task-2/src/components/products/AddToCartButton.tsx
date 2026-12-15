@@ -14,6 +14,7 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
     <Button
       fullWidth
       disabled
+      className="gap-1 px-2 text-secondary sm:gap-2 sm:px-6 sm:text-action"
       data-product-id={product.id}
       aria-label={
         isOutOfStock
