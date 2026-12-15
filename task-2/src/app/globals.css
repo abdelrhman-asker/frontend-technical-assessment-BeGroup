@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-primary: #000000;
+  --color-primary-foreground: #ffffff;
+  --color-primary-hover: #262626;
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-surface: #f0f0f0;
+  --color-muted-foreground: #666666;
+  --color-border: #e5e5e5;
+  --color-rating: #ffc633;
+  --color-discount: #ff3333;
+  --color-discount-foreground: #b91c1c;
+  --color-discount-surface: #ffebeb;
+  --color-success: #16a34a;
+  --color-success-foreground: #14532d;
+  --color-error: #dc2626;
+  --color-error-foreground: #991b1b;
+  --color-focus-ring: #2563eb;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-card: 1.25rem;
+  --radius-control: 9999px;
+
+  --shadow-subtle: 0 1px 3px rgb(0 0 0 / 0.08);
+
+  --container-content: 77.5rem;
+
+  --text-hero: clamp(2.25rem, 5vw, 4rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
+  --text-page-heading: clamp(2rem, 3.5vw, 2.5rem);
+  --text-page-heading--line-height: 1;
+  --text-page-heading--letter-spacing: -0.02em;
+  --text-section-heading: clamp(1.75rem, 3vw, 2rem);
+  --text-section-heading--line-height: 1.1;
+  --text-component-heading: 1.5rem;
+  --text-component-heading--line-height: 1.25;
+  --text-component-heading--font-weight: 700;
+  --text-product-title: 1.25rem;
+  --text-product-title--line-height: 1.4;
+  --text-product-title--font-weight: 700;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-action: 1rem;
+  --text-action--line-height: 1.25;
+  --text-action--font-weight: 500;
+  --text-secondary: 0.875rem;
+  --text-secondary--line-height: 1.43;
+  --text-secondary--font-weight: 400;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.33;
+  --text-label--font-weight: 500;
+}
+
+@theme static inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-archivo-black);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    color-scheme: light;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: var(--text-body--font-weight);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+  }
+
+  :where(a, button, input, select, textarea, [role="button"]) {
+    transition-duration: 150ms;
+    transition-property: color, background-color, border-color, box-shadow,
+      opacity;
+    transition-timing-function: ease-in-out;
+  }
+
+  :where(button, [role="button"]):not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :where(:focus-visible) {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  :where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    width: 100%;
+    max-width: var(--container-content);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
