@@ -110,7 +110,7 @@ export async function apiGet<T>(
   try {
     data = await response.json();
     // log the API response for debugging purposes
-    console.log("API Response:", JSON.stringify(data, null, 1)); //JSON.stringify(value, replacer(filter), space);
+    // console.log("API Response:", JSON.stringify(data, null, 1)); //JSON.stringify(value, replacer(filter), space);
   } catch {
     throw new ApiError("The product service returned an invalid response.", {
       code: "INVALID_RESPONSE",
