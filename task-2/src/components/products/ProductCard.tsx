@@ -1,5 +1,6 @@
 import type { Product } from "@/types/product";
 import Link from "next/link";
+import { toCartProduct } from "@/lib/utils/cart";
 
 import { AddToCartButton } from "./AddToCartButton";
 import { ProductImage } from "./ProductImage";
@@ -46,7 +47,7 @@ export function ProductCard({
         </div>
 
         <div className="mt-auto pt-4">
-          <AddToCartButton product={product} />
+          <AddToCartButton product={toCartProduct(product)} />
         </div>
       </div>
     </article>

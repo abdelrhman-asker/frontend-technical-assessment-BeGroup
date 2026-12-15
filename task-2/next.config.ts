@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
+
   images: {
     remotePatterns: [
       {
@@ -10,6 +16,7 @@ const nextConfig: NextConfig = {
         pathname: "/product-images/**",
         search: "",
       },
+      
     ],
   },
   turbopack: {
@@ -18,6 +25,7 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      
     },
   },
 };

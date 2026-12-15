@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { categoryLabel } from "@/lib/utils/product-filters";
 import type { Product } from "@/types/product";
+import { toCartProduct } from "@/lib/utils/cart";
 
 import { ProductGallery } from "./ProductGallery";
 import { ProductPrice } from "./ProductPrice";
@@ -36,7 +37,7 @@ export function ProductDetails({ product }: { product: Product }) {
           <div className="mt-6 border-t border-border py-6">
             <p className="font-medium">{product.stock > 0 ? `In stock · ${product.stock} available` : "Out of stock"}</p>
           </div>
-          <ProductPurchaseControls key={product.id} product={{ id: product.id, title: product.title, stock: product.stock }} />
+          <ProductPurchaseControls key={product.id} product={toCartProduct(product)} />
         </section>
       </div>
     </div>
