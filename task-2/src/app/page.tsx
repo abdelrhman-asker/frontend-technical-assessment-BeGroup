@@ -6,9 +6,12 @@ import { ProductLoadError } from "@/components/products/ProductLoadError";
 import { ApiError } from "@/lib/api/client";
 import { getProducts } from "@/lib/api/products";
 import type { Product } from "@/types/product";
+import { paginateProducts } from "@/lib/utils/pagination";
+import type { CatalogSearchParams } from "@/lib/utils/pagination";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<CatalogSearchParams> }) {
   await connection();
+  const query = await searchParams;
   let products: Product[];
   try {
     products = await getProducts();
@@ -27,7 +30,7 @@ export default async function Home() {
   return (
     <>
       <HeroSection />
-      <ProductCatalog products={products} />
+      <ProductCatalog pagination={paginateProducts(products, query.page)} searchParams={query} />
     </>
   );
 }

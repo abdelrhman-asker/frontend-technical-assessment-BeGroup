@@ -1,19 +1,23 @@
 import type { Product } from "@/types/product";
+import { Pagination } from "@/components/ui/Pagination";
+import type { CatalogSearchParams, paginateProducts } from "@/lib/utils/pagination";
 
 import { ProductCard } from "./ProductCard";
 
 export interface ProductCatalogProps {
-  products: Product[];
+  pagination: ReturnType<typeof paginateProducts<Product>>;
+  searchParams: CatalogSearchParams;
 }
 
-export function ProductCatalog({ products }: ProductCatalogProps) {
+export function ProductCatalog({ pagination, searchParams }: ProductCatalogProps) {
+  const { products, totalProducts, totalPages, currentPage, startIndex, endIndex } = pagination;
   return (
     <section id="products" aria-labelledby="products-heading" className="container-page scroll-mt-6 py-12 sm:py-16">
       <h2 id="products-heading" className="text-center font-display text-section-heading text-foreground">
         EXPLORE OUR PRODUCTS
       </h2>
       <p className="mt-3 text-center text-secondary text-muted-foreground">
-        {products.length} products
+        Showing {totalProducts === 0 ? 0 : startIndex + 1}–{endIndex} of {totalProducts} products
       </p>
       {products.length === 0 ? (
         <p role="status" className="py-12 text-center text-muted-foreground">
@@ -26,6 +30,7 @@ export function ProductCatalog({ products }: ProductCatalogProps) {
           ))}
         </div>
       )}
+      <Pagination currentPage={currentPage} totalPages={totalPages} searchParams={searchParams} />
     </section>
   );
 }
